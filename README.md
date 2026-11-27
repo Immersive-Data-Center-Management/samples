@@ -62,13 +62,14 @@ goes wrong.
    [Docker Engine in WSL2](shared/deploy/README.md#docker-engine-in-wsl2-ubuntu).
    </details>
 
-   In a WSL shell (e.g. Ubuntu):
+   Double-click [`start_backend.bat`](start_backend.bat): it runs the commands below, waits for the seed and keeps
+   WSL running while its window is open. Or by hand, in a WSL shell (e.g. Ubuntu):
    ```bash
    cd /mnt/c/<path to repo>/shared/deploy   # Windows drive C: is /mnt/c in WSL
    docker compose up -d                     # start all services in the background
    docker compose logs -f seed              # wait for "[seed] done", then Ctrl+C
    ```
-   Keep the WSL terminal open. If WSL stops, the data is gone and the app finds no rack: run
+   Keep the WSL terminal (or the script's window) open. If WSL stops, the data is gone and the app finds no rack: run
    `docker compose run --rm seed` again.
 
    Docker Desktop already installed? It should work too (not tested): run the same commands in PowerShell in

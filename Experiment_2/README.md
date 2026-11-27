@@ -65,7 +65,8 @@ A QR code holds the AAS shell id of its part, e.g. `urn:apeirora.eu:aas:demo:ser
 
 ### Run
 
-1. Start the demo stack (`docker compose up -d` in `shared/deploy`) and wait for the seed to finish.
+1. Start the demo stack (`docker compose up -d` in `shared/deploy`, or double-click
+   [`start_backend.bat`](../start_backend.bat)) and wait for the seed to finish.
 2. Close Godot and run `powershell -ExecutionPolicy Bypass -File bootstrap.ps1` in this folder. It installs IDTXFlow
    (Windows + Android), links the shared addons and downloads `arcoreimg`. Skip it if you ran
    [`bootstrap_all.bat`](../bootstrap_all.bat) in the repository root; otherwise it is needed once (and again after

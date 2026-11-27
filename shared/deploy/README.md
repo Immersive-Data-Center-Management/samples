@@ -130,7 +130,11 @@ Docker with Docker Compose v2.
 
 ## Start
 
-From this folder (`shared/deploy/`; on Windows in a WSL shell, e.g. in `/mnt/c/<path to repo>/shared/deploy`):
+On Windows with Docker in WSL, double-click [`start_backend.bat`](../../start_backend.bat) in the repository root
+(runs [`start_backend.ps1`](start_backend.ps1)): it does the steps below, waits for the seed and keeps WSL running while its
+window is open.
+
+By hand, from this folder (`shared/deploy/`; on Windows in a WSL shell, e.g. in `/mnt/c/<path to repo>/shared/deploy`):
 
 ```bash
 docker compose up -d

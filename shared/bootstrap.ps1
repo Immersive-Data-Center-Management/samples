@@ -1,10 +1,10 @@
 # Sets up an experiment's addons/ folder. Each experiment's bootstrap.ps1 calls this. Close Godot first (it locks the DLLs).
 #   powershell -ExecutionPolicy Bypass -File ..\shared\bootstrap.ps1 -Project . -Link sample_framework_core, sample_framework_aas [-Android]
 #
-# 1. Downloads the pinned IDTXFlow release into addons/IDTXFlow (Windows binaries).
+# 1. Downloads the pinned IDTXFlow release once into shared/addons/IDTXFlow (Windows binaries, gitignored).
 #    With -Android it also copies the IDTXFlow Android binaries from shared/idtxflow_android
 #    (not in the public release yet).
-# 2. Links the shared addons named in -Link (folders in shared/addons/) as directory junctions.
+# 2. Links IDTXFlow and the shared addons named in -Link (folders in shared/addons/) as directory junctions.
 #    Junctions need no admin rights and no Developer Mode. The files live once in shared/addons/;
 #    edits made in the Godot editor land there directly. All links are gitignored.
 # 3. With sample_framework_ar, downloads Google's arcoreimg (image target quality check).
@@ -25,9 +25,10 @@ $Url = "https://github.com/Immersive-Data-Center-Management/idtx-flow/releases/d
 
 $Addons = Join-Path (Resolve-Path $Project) "addons"
 New-Item -ItemType Directory -Force $Addons | Out-Null
+$Shared = Join-Path $PSScriptRoot "addons"
 
-# --- IDTXFlow ---
-$Target = Join-Path $Addons "IDTXFlow"
+# --- IDTXFlow (downloaded once into shared/addons, linked below like the other shared addons) ---
+$Target = Join-Path $Shared "IDTXFlow"
 $Cfg = Join-Path $Target "plugin.cfg"
 if ((Test-Path $Cfg) -and (Select-String -Path $Cfg -SimpleMatch "version=""$Version""" -Quiet)) {
     Write-Host "IDTXFlow $Version already installed."
@@ -41,7 +42,7 @@ if ((Test-Path $Cfg) -and (Select-String -Path $Cfg -SimpleMatch "version=""$Ver
         throw "SHA256 mismatch for $Url`n expected $Sha256`n got      $Actual"
     }
     if (Test-Path $Target) { Remove-Item -Recurse -Force $Target }
-    Expand-Archive -Path $Zip -DestinationPath $Addons  # the zip contains IDTXFlow/
+    Expand-Archive -Path $Zip -DestinationPath $Shared  # the zip contains IDTXFlow/
     Remove-Item $Zip
     Write-Host "Installed IDTXFlow $Version to $Target"
 }
@@ -54,13 +55,15 @@ if ($Android) {
 }
 
 # --- shared addons ---
-foreach ($Name in $Link) {
-    $Source = Join-Path $PSScriptRoot "addons\$Name"
+foreach ($Name in @("IDTXFlow") + $Link) {
+    $Source = Join-Path $Shared $Name
     $Dest = Join-Path $Addons $Name
     if (-not (Test-Path $Source)) { throw "Shared addon not found: $Source" }
     if (Test-Path $Dest) {
         if ((Get-Item $Dest -Force).LinkType) { Write-Host "addons/$Name already linked."; continue }
-        throw "$Dest exists and is not a link. Move it away first."
+        # older bootstraps downloaded a separate IDTXFlow copy into every experiment; it is only a download
+        if ($Name -eq "IDTXFlow") { Remove-Item -Recurse -Force $Dest; Write-Host "Removed old IDTXFlow copy in $Dest" }
+        else { throw "$Dest exists and is not a link. Move it away first." }
     }
     New-Item -ItemType Junction -Path $Dest -Target $Source | Out-Null
     Write-Host "Linked addons/$Name -> shared/addons/$Name"

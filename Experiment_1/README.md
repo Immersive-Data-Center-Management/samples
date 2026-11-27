@@ -88,8 +88,9 @@ Windows one. If macOS blocks the downloaded libraries, run `xattr -dr com.apple.
 
 [`shared/deploy/`](../shared/deploy/README.md) contains a self-contained Keycloak + Eclipse BaSyx + nginx stack with
 fictional demo data (three racks with 30 components). Experiment 2 uses the same stack. It needs Docker with
-Compose v2; on Windows the tested setup is Docker Engine inside WSL2. From the repository root (on Windows in a WSL
-shell):
+Compose v2; on Windows the tested setup is Docker Engine inside WSL2. On Windows, double-click
+[`start_backend.bat`](../start_backend.bat) in the repository root, or by hand from the repository root (on Windows in
+a WSL shell):
 
 ```bash
 cd shared/deploy
