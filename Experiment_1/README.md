@@ -72,17 +72,10 @@ uses the same download URL shape, but this sample does not use it.
 
 ### Prerequisites
 
-- Windows (tested). macOS on Apple Silicon should work too, but is not tested; see below.
+- Windows. macOS and Linux are not supported (not tested).
 - Godot 4.7.2
 - IDTXFlow 0.6.1, installed into `addons/IDTXFlow` by `bootstrap.ps1` (not checked in)
 - An AAS server with Keycloak: the demo stack below, or your own
-
-**macOS (untested):** the app code has nothing Windows-specific, and IDTXFlow 0.6.1 also ships an Apple Silicon
-(arm64) build. Intel Macs are not supported. `bootstrap.ps1` only fetches the Windows build, so install it by hand:
-download
-[`gdextension-macOS.zip`](https://github.com/Immersive-Data-Center-Management/idtx-flow/releases/download/v0.6.1/gdextension-macOS.zip)
-and copy its `artifacts/gdextension/IDTXFlow/` folder to `addons/IDTXFlow/`. The zip has a different layout than the
-Windows one. If macOS blocks the downloaded libraries, run `xattr -dr com.apple.quarantine addons/IDTXFlow`.
 
 ### Demo stack
 

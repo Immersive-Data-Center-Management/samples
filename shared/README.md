@@ -17,10 +17,10 @@ experiment needs into its own `addons/` folder, so the experiments stay small an
 | [`addons/sample_framework_ar/`](addons/sample_framework_ar/) | AR rig and components on top of the ARCore plugin | Exp 2, 3 |
 | [`addons/ARCorePlugin/`](addons/ARCorePlugin/) | The built ARCore Android plugin (`.aar`) and its GDScript wrapper | Exp 2, 3 |
 | [`arcore_extension/`](arcore_extension_patches/README.md) | C++/Kotlin source of the ARCore plugin: upstream as a git submodule, our changes as patches in `arcore_extension_patches/` | – |
-| [`idtxflow_android/`](idtxflow_android/) | IDTXFlow 0.6.0 Android arm64 binaries, copied into `addons/IDTXFlow` by `bootstrap.ps1 -Android`. Temporary: not in the public IDTXFlow release yet. Not an addon of its own. | Exp 2, 3 |
 | [`deploy/`](deploy/README.md) | Demo backend: Keycloak + Eclipse BaSyx + asset server, seed data, live-data simulator | Exp 1, 2 |
 | [`tools/`](tools/) | Blender scripts to shrink high-poly USD meshes | – |
 | [`tests/`](tests/README.md) | How to run the offline tests of the addons | – |
+| [`addons/IDTXFlow/`](addons/IDTXFlow/) | IDTXFlow: the Windows build is downloaded by `bootstrap.ps1`; the Android arm64 build (0.6.0, not in the public release yet) and the `.gdextension` listing both platforms are committed | Exp 1, 2, 3 |
 | [`bootstrap.ps1`](bootstrap.ps1) | Downloads IDTXFlow and links the addons into an experiment (called by each experiment's `bootstrap.ps1` and by `bootstrap_all.bat` in the root) | all |
 
 ## Sample framework
@@ -151,8 +151,7 @@ Godot editor land in `shared/` directly.
 ### Removing a link
 
 `cmd /c rmdir addons\<name>` removes the junction and keeps the files in `shared/`. Do not delete a junction with
-Explorer or `Remove-Item -Recurse`: older tools follow it and delete the shared files. On macOS/Linux there are no
-junctions; create symlinks (`ln -s ../../shared/addons/sample_framework_core addons/sample_framework_core`) or copy the folders.
+Explorer or `Remove-Item -Recurse`: older tools follow it and delete the shared files.
 
 ## The ARCore plugin
 

@@ -9,6 +9,10 @@ Immersive Data Center Management Samples: small, complete apps that show how the
 Godot. Each experiment lives in its own folder with its own README; the parts they share are in
 [`shared/`](shared/README.md).
 
+> [!NOTE]
+> **Platforms:** Experiment 1 is made for Windows, Experiments 2 and 3 for Windows and Android. macOS and Linux are
+> currently not supported / untested.
+
 > [!IMPORTANT]
 > The code in this repository is sample code for demonstration and experimentation only. It is **not intended for
 > productive use of any kind**. It is not hardened, tested or supported for production: demo credentials, plain HTTP
@@ -16,7 +20,7 @@ Godot. Each experiment lives in its own folder with its own README; the parts th
 
 ## Experiments
 
-| Folder | User story | Shows | Platform |
+| Folder | Scenario | Shows | Platform |
 |---|---|---|---|
 | [`Experiment_1/`](Experiment_1/README.md) | *Browse the data center:* pick a rack from a list and look at it in 3D, with the nameplate data and live values of every part. | IDTXFlow (USD downloaded at runtime, composed from AAS data), AAS read, Keycloak | Windows desktop |
 | [`Experiment_2/`](Experiment_2/README.md) | *On-site check:* the app finds a server that does not respond, the technician scans QR codes at the rack until the right one is found, checks it and sends a report back. | AAS read + write with role-based access, live data, USD from the AAS, QR scanning (ARCore plugin) | Android (desktop for testing) |
@@ -72,9 +76,6 @@ goes wrong.
    Keep the WSL terminal (or the script's window) open. If WSL stops, the data is gone and the app finds no rack: run
    `docker compose run --rm seed` again.
 
-   Docker Desktop already installed? It should work too (not tested): run the same commands in PowerShell in
-   `shared/deploy`, no WSL shell needed. Check its license terms first; larger companies need a paid subscription.
-
    *Problems:* Docker not running → `sudo service docker start`; checks and reseeding →
    [Start](shared/deploy/README.md#start).
 4. **Run on the desktop.** Open the experiment's `project.godot` in Godot 4.7.2 and press F5. The login is prefilled
@@ -99,7 +100,7 @@ goes wrong.
    [Experiment 2](Experiment_2/README.md#run), [Experiment 3](Experiment_3/README.md#requirements-and-setup).
 
 Each experiment has a more detailed README: how it works, the full requirements and setup (including a single
-experiment and macOS) and the code layout: [Experiment 1](Experiment_1/README.md),
+experiment) and the code layout: [Experiment 1](Experiment_1/README.md),
 [Experiment 2](Experiment_2/README.md), [Experiment 3](Experiment_3/README.md). The shared addons and the demo backend
 are described in [`shared/`](shared/README.md) and [`shared/deploy/`](shared/deploy/README.md).
 
@@ -121,4 +122,6 @@ Copyright 2026 SAP SE or an SAP affiliate company and samples contributors. Plea
 
 Experiments may download third-party components at setup time (for example GDExtensions or Docker images). These are not part of this repository and come with their own licenses; see each experiment's README.
 
-Some third-party files are included in this repository and keep their own licenses (listed in [REUSE.toml](REUSE.toml), license texts in [LICENSES/](LICENSES/)): the ARCore plugin (MIT, based on the Godot Android plugin template), Google's ARCore SDK header and native libraries inside it ([ARCore Additional Terms of Service](https://developers.google.com/ar/develop/terms); apps using ARCore must tell their users so; the SDK's `arcoreimg` tool falls under the same terms and is downloaded by `bootstrap.ps1`, not included), and the IDTXFlow Android build in `shared/idtxflow_android` with OpenUSD and oneTBB.
+Some third-party files are included in this repository and keep their own licenses (listed in [REUSE.toml](REUSE.toml), license texts in [LICENSES/](LICENSES/)): the ARCore plugin (MIT, based on the Godot Android plugin template), Google's ARCore SDK header and native libraries inside it ([ARCore Additional Terms of Service](https://developers.google.com/ar/develop/terms); apps using ARCore must tell their users so; the SDK's `arcoreimg` tool falls under the same terms and is downloaded by `bootstrap.ps1`, not included), and the IDTXFlow Android build in `shared/addons/IDTXFlow` with OpenUSD and oneTBB.
+
+Some content in this repository was created with the help of generative AI, for example the image target background and some 3D models.

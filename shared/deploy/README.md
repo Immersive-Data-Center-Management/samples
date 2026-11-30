@@ -102,10 +102,9 @@ the model URL from that shell's `Models3D`. The authoritative definition is
 
 Docker with Docker Compose v2.
 
-- **Windows**: Docker Engine inside WSL2 (Ubuntu), the tested setup. WSL2
-  forwards ports published inside WSL to `127.0.0.1` on Windows by default, so
-  the stack needs no extra network setup. Docker Desktop should also work.
-- **macOS**: Docker Desktop or a compatible runtime (e.g. Colima).
+Docker Engine inside WSL2 (Ubuntu) on Windows, the only tested setup. WSL2
+forwards ports published inside WSL to `127.0.0.1` on Windows by default, so
+the stack needs no extra network setup.
 
 ### Docker Engine in WSL2 (Ubuntu)
 
@@ -233,9 +232,6 @@ replacing a file at the same URL, close the app and clear its cache:
 Remove-Item -Recurse -Force "$env:APPDATA\Godot\app_userdata\IDTX Experiment 1\usd_cache"
 Remove-Item -Recurse -Force "$env:APPDATA\Godot\app_userdata\IDTX Experiment 2\usd_cache"
 ```
-
-On macOS the cache is in
-`~/Library/Application Support/Godot/app_userdata/IDTX Experiment 1/usd_cache`.
 
 ## Licensing
 

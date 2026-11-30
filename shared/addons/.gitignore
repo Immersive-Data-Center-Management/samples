@@ -1,2 +1,8 @@
-# downloaded by bootstrap.ps1
-/IDTXFlow/
+# IDTXFlow: Windows binaries downloaded by bootstrap.ps1. Committed: the Android build (not in the public release yet),
+# the .gdextension that lists both platforms, and the third-party licenses.
+/IDTXFlow/*
+!/IDTXFlow/idtxflow.gdextension
+!/IDTXFlow/LICENSES-THIRD-PARTY/
+!/IDTXFlow/bin/
+/IDTXFlow/bin/*
+!/IDTXFlow/bin/android/

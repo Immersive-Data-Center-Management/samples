@@ -49,14 +49,14 @@ SPDX-License-Identifier = "MIT AND LicenseRef-ARCore-Additional-Terms"
 
 [[annotations]]
 # IDTXFlow Android build; bundled third-party licenses are in LICENSES-THIRD-PARTY/
-path = "shared/idtxflow_android/**"
+path = "shared/addons/IDTXFlow/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 SAP SE or an SAP affiliate company and idtx-flow contributors"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
 # Intel oneTBB, bundled with the IDTXFlow Android build
-path = "shared/idtxflow_android/bin/android/libtbb.so"
+path = "shared/addons/IDTXFlow/bin/android/libtbb.so"
 precedence = "override"
 SPDX-FileCopyrightText = "Intel Corporation"
 SPDX-License-Identifier = "Apache-2.0"
@@ -64,7 +64,7 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 # OpenUSD (monolithic library and its plugin resources), bundled with the IDTXFlow Android build.
 # Notices of the libraries OpenUSD itself bundles: LICENSES-THIRD-PARTY/openusd-LICENSE.txt
-path = ["shared/idtxflow_android/bin/android/libusd_ms.so", "shared/idtxflow_android/bin/android/usd/**"]
+path = ["shared/addons/IDTXFlow/bin/android/libusd_ms.so", "shared/addons/IDTXFlow/bin/android/usd/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "Pixar and the OpenUSD contributors"
 SPDX-License-Identifier = "LicenseRef-TOST-1.0"

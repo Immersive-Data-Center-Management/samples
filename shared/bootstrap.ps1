@@ -1,9 +1,9 @@
 # Sets up an experiment's addons/ folder. Each experiment's bootstrap.ps1 calls this. Close Godot first (it locks the DLLs).
-#   powershell -ExecutionPolicy Bypass -File ..\shared\bootstrap.ps1 -Project . -Link sample_framework_core, sample_framework_aas [-Android]
+#   powershell -ExecutionPolicy Bypass -File ..\shared\bootstrap.ps1 -Project . -Link sample_framework_core, sample_framework_aas
 #
 # 1. Downloads the pinned IDTXFlow release once into shared/addons/IDTXFlow (Windows binaries, gitignored).
-#    With -Android it also copies the IDTXFlow Android binaries from shared/idtxflow_android
-#    (not in the public release yet).
+#    The Android binaries, the .gdextension listing both platforms and the licenses are committed there
+#    (not in the public release yet) and are kept.
 # 2. Links IDTXFlow and the shared addons named in -Link (folders in shared/addons/) as directory junctions.
 #    Junctions need no admin rights and no Developer Mode. The files live once in shared/addons/;
 #    edits made in the Godot editor land there directly. All links are gitignored.
@@ -13,8 +13,7 @@
 # Never delete a link with Explorer or Remove-Item -Recurse: older tools follow it and delete the shared files.
 param(
     [Parameter(Mandatory)][string]$Project,
-    [string[]]$Link = @(),
-    [switch]$Android
+    [string[]]$Link = @()
 )
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"  # the progress bar makes Invoke-WebRequest very slow
@@ -41,17 +40,19 @@ if ((Test-Path $Cfg) -and (Select-String -Path $Cfg -SimpleMatch "version=""$Ver
         Remove-Item $Zip
         throw "SHA256 mismatch for $Url`n expected $Sha256`n got      $Actual"
     }
-    if (Test-Path $Target) { Remove-Item -Recurse -Force $Target }
-    Expand-Archive -Path $Zip -DestinationPath $Shared  # the zip contains IDTXFlow/
-    Remove-Item $Zip
+    # shortcut: the Android build is committed in $Target until idtx-flow publishes an Android release;
+    # then download it like the Windows zip and drop the $Keep handling.
+    $Keep = @("idtxflow.gdextension", "LICENSES-THIRD-PARTY")  # committed; the zip's .gdextension lacks Android
+    Get-ChildItem $Target -Force | Where-Object { $_.Name -notin $Keep + "bin" } | Remove-Item -Recurse -Force
+    Get-ChildItem (Join-Path $Target "bin") -Force -ErrorAction SilentlyContinue |
+        Where-Object Name -ne "android" | Remove-Item -Recurse -Force
+    $Tmp = Join-Path ([IO.Path]::GetTempPath()) "idtxflow-$Version-windows"
+    if (Test-Path $Tmp) { Remove-Item -Recurse -Force $Tmp }
+    Expand-Archive -Path $Zip -DestinationPath $Tmp  # the zip contains IDTXFlow/
+    Get-ChildItem (Join-Path $Tmp "IDTXFlow") -Force | Where-Object Name -notin $Keep |
+        Copy-Item -Destination $Target -Recurse -Force
+    Remove-Item -Recurse -Force $Tmp, $Zip
     Write-Host "Installed IDTXFlow $Version to $Target"
-}
-
-if ($Android) {
-    # shortcut: Android binaries are committed in shared/idtxflow_android until idtx-flow publishes an Android release;
-    # then download them here like the Windows zip.
-    Copy-Item -Recurse -Force (Join-Path $PSScriptRoot "idtxflow_android\*") $Target
-    Write-Host "Added IDTXFlow Android binaries."
 }
 
 # --- shared addons ---
