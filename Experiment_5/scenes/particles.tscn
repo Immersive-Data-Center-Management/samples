@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dwpydm3dh0e2r"]
+
+[ext_resource type="Shader" uid="uid://chbvb6aqbp0cb" path="res://shaders/follow_curve_simple.gdshader" id="1_kqrua"]
+[ext_resource type="Texture2D" uid="uid://twes82fj8gr1" path="res://textures/circle_mask.png" id="2_v2e61"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ltqt0"]
+resource_local_to_scene = true
+shader = ExtResource("1_kqrua")
+shader_parameter/closed = false
+shader_parameter/path_length = 0.3
+shader_parameter/amount = 20
+shader_parameter/speed = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i0hqy"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_v2e61")
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="QuadMesh" id="QuadMesh_3xpq2"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_i0hqy")
+size = Vector2(0.1, 0.1)
+
+[node name="GPUParticles3D" type="GPUParticles3D" unique_id=485753231]
+transform = Transform3D(0.9998357, 0, 0, 0, 0.99980694, 0, 0, 0, 0.9998382, 0, 0, 0)
+local_coords = true
+process_material = SubResource("ShaderMaterial_ltqt0")
+draw_pass_1 = SubResource("QuadMesh_3xpq2")

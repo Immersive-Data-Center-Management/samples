@@ -1,0 +1,39 @@
+#usda 1.0
+(
+    defaultPrim = "root"
+    doc = "Blender v5.0.0"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "root" (
+    customData = {
+        dictionary Blender = {
+            bool generated = 1
+        }
+    }
+)
+{
+    def Xform "BézierCurve"
+    {
+        custom string userProperties:blender:object_name = "BézierCurve"
+
+        def BasisCurves "BézierCurve"
+        {
+            uniform token basis = "bezier"
+            int[] curveVertexCounts = [19]
+            float3[] extent = [(-4.324769, -3.4674096, -0.750521), (2.6351175, 4.5910397, 3.9112122)]
+            point3f[] points = [(-0.343284, -0.014593689, 0.24947901), (-0.78641427, 0.5222952, 0.3404145), (-0.16287681, 1.0542777, 0.34676504), (0.3119368, 1.0876385, 0.5385826), (1.0980966, 1.1428747, 0.85617936), (1.660983, 0.24327141, 0.78197515), (1.6351175, -0.56816137, 1.032721), (1.6054678, -1.4983127, 1.3201529), (0.90712804, -2.1130748, 1.3537872), (0.00062446157, -2.363185, 1.6075076), (-0.9913651, -2.6368814, 1.8851546), (-1.8757855, -2.3854654, 1.9585651), (-2.553271, -1.5970165, 2.1939423), (-3.4045105, -0.606355, 2.4896863), (-3.5235596, 0.5110307, 2.5766551), (-3.0494564, 1.7522349, 2.7443504), (-2.6544228, 2.7864347, 2.884078), (-1.6868722, 3.4855425, 2.9112122), (-0.8677001, 3.5910397, 2.9112122)]
+            float[] primvars:tilt = [0, 0, 0, 0, 0, 0, 0] (
+                interpolation = "varying"
+            )
+            uniform token type = "cubic"
+            custom string userProperties:blender:data_name = "Curves"
+            float[] widths = [0, 0.333, 0.666, 1, 1.333, 1.666, 2] (
+                interpolation = "varying"
+            )
+            uniform token wrap = "nonperiodic"
+        }
+    }
+}
+
