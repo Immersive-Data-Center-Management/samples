@@ -13,9 +13,10 @@ Immersive Data Center Management Samples. Each experiment lives in its own folde
 
 ## Experiments
 
-| Folder | What it shows |
-|---|---|
+| Folder                                    | What it shows                                                                                                                                                         |
+|-------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [`Experiment_1/`](Experiment_1/README.md) | Godot desktop app: Keycloak login, rack list from an AAS server, racks and their components loaded as USD via IDTXFlow and shown in 3D with their AAS nameplate data. |
+| [`Experiment_5/`](Experiment_5/README.md) | Godot desktop app: Proof of concept to import usd basisCurves and automatically assemble a particles following the curve.                                             |
 
 ## Requirements and Setup
 
