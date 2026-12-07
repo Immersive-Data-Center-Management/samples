@@ -10,7 +10,7 @@ Godot. Each experiment lives in its own folder with its own README; the parts th
 [`shared/`](shared/README.md).
 
 > [!NOTE]
-> **Platforms:** Experiment 1 is made for Windows, Experiments 2 and 3 for Windows and Android. macOS and Linux are
+> **Platforms:** Experiment 1 and 5 are made for Windows, Experiments 2 and 3 for Windows and Android. macOS and Linux are
 > currently not supported / untested.
 
 > [!IMPORTANT]
@@ -20,13 +20,13 @@ Godot. Each experiment lives in its own folder with its own README; the parts th
 
 ## Experiments
 
-| Folder | Scenario | Shows | Platform |
-|---|---|---|---|
-| [`Experiment_1/`](Experiment_1/README.md) | *Browse the data center:* pick a rack from a list and look at it in 3D, with the nameplate data and live values of every part. | IDTXFlow (USD downloaded at runtime, composed from AAS data), AAS read, Keycloak | Windows desktop |
-| [`Experiment_2/`](Experiment_2/README.md) | *On-site check:* the app finds a server that does not respond, the technician scans QR codes at the rack until the right one is found, checks it and sends a report back. | AAS read + write with role-based access, live data, USD from the AAS, QR scanning (ARCore plugin) | Android (desktop for testing) |
-| [`Experiment_3/`](Experiment_3/README.md) | *Take the rack with you:* point the phone at a rack, see its parts in AR with a warning on the overheating one, freeze the view and keep exploring at your desk. | ARCore plugin (image tracking, freeze), 3D view of the AR content, USD in AR, AR picking | Android (desktop preview) |
-| [`shared/`](shared/README.md) | Reusable Godot addons, the ARCore plugin source, the demo backend (Keycloak + BaSyx) | – | – |
-| [`Experiment_5/`](Experiment_5/README.md) | Proof of concept to import usd basisCurves and automatically assemble a particles following the curve.                                             |
+| Folder | Scenario                                                                                                                                                                 | Shows                                                                                              | Platform |
+|---|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|---|
+| [`Experiment_1/`](Experiment_1/README.md) | *Browse the data center:* pick a rack from a list and look at it in 3D, with the nameplate data and live values of every part.                                           | IDTXFlow (USD downloaded at runtime, composed from AAS data), AAS read, Keycloak                   | Windows desktop |
+| [`Experiment_2/`](Experiment_2/README.md) | *On-site check:* the app finds a server that does not respond, the technician scans QR codes at the rack until the right one is found, checks it and sends a report back. | AAS read + write with role-based access, live data, USD from the AAS, QR scanning (ARCore plugin)  | Android (desktop for testing) |
+| [`Experiment_3/`](Experiment_3/README.md) | *Take the rack with you:* point the phone at a rack, see its parts in AR with a warning on the overheating one, freeze the view and keep exploring at your desk.         | ARCore plugin (image tracking, freeze), 3D view of the AR content, USD in AR, AR picking           | Android (desktop preview) |
+| [`Experiment_5/`](Experiment_5/README.md) | *Connection visualisation:* import usd basisCurves and use particles to visualize data.                                                                                  | Use IDTXFlow to import usd basisCurves and automatically assemble a particles following the curve. | Windows desktop
+| [`shared/`](shared/README.md) | Reusable Godot addons, the ARCore plugin source, the demo backend (Keycloak + BaSyx)                                                                                     | –                                                                                                  | – |
 
 ## Quick start
 
@@ -35,12 +35,12 @@ goes wrong.
 
 ### What you need
 
-| | Exp 1 | Exp 2 | Exp 3 |
-|---|---|---|---|
-| Windows, [Godot 4.7.2](https://godotengine.org/download), Git with [Git LFS](https://git-lfs.com/) | ✓ | ✓ | ✓ |
-| Docker in WSL2, for the demo backend (Keycloak, AAS, 3D models) | ✓ | ✓ | – |
-| Android phone with ARCore (arm64), USB debugging on | – | ✓, the desktop is a fallback without camera | ✓, the desktop is only a preview |
-| Something to point the phone at | – | [`rack_01.jpg`](Experiment_2/qr_codes/rack_01.jpg) on a monitor, or printed QR codes | [image target](Experiment_3/docs/full_image_target.jpg) printed at **19 cm width** |
+| | Exp 1 | Exp 2 | Exp 3 | Exp 5 |
+|---|---|---|---|---|
+| Windows, [Godot 4.7.2](https://godotengine.org/download), Git with [Git LFS](https://git-lfs.com/) | ✓ | ✓ | ✓ | ✓ |
+| Docker in WSL2, for the demo backend (Keycloak, AAS, 3D models) | ✓ | ✓ | – | – |
+| Android phone with ARCore (arm64), USB debugging on | – | ✓, the desktop is a fallback without camera | ✓, the desktop is only a preview | – |
+| Something to point the phone at | – | [`rack_01.jpg`](Experiment_2/qr_codes/rack_01.jpg) on a monitor, or printed QR codes | [image target](Experiment_3/docs/full_image_target.jpg) printed at **19 cm width** | – |
 
 ### Steps
 
