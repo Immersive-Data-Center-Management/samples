@@ -78,7 +78,7 @@ SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
 # Intel oneTBB, bundled with the IDTXFlow Experiment 5 build
-path = "Experiment_5/addons/IDTXFlow/bin/android/libtbb.so"
+path = "Experiment_5/addons/IDTXFlow/bin/windows/libtbb.so"
 precedence = "override"
 SPDX-FileCopyrightText = "Intel Corporation"
 SPDX-License-Identifier = "Apache-2.0"
@@ -86,7 +86,7 @@ SPDX-License-Identifier = "Apache-2.0"
 [[annotations]]
 # OpenUSD (monolithic library and its plugin resources), bundled with the IDTXFlow Experiment 5 build.
 # Notices of the libraries OpenUSD itself bundles: LICENSES-THIRD-PARTY/openusd-LICENSE.txt
-path = ["Experiment_5/addons/IDTXFlow/bin/android/libusd_ms.so", "Experiment_5/addons/IDTXFlow/bin/android/usd/**"]
+path = ["Experiment_5/addons/IDTXFlow/bin/windows/libusd_ms.so", "Experiment_5/addons/IDTXFlow/bin/windows/usd/**"]
 precedence = "override"
 SPDX-FileCopyrightText = "Pixar and the OpenUSD contributors"
 SPDX-License-Identifier = "LicenseRef-TOST-1.0"
