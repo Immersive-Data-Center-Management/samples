@@ -16,3 +16,9 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# IDTXFlow addon binaries (unignore despite personal global *.dll/*.lib/*.pdb rules)
+!/addons/IDTXFlow/bin/**/*.dll
+!/addons/IDTXFlow/bin/**/*.lib
+!/addons/IDTXFlow/bin/**/*.pdb
+!/addons/IDTXFlow/bin/**/*.exp
