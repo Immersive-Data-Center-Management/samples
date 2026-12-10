@@ -68,3 +68,25 @@ path = ["shared/addons/IDTXFlow/bin/android/libusd_ms.so", "shared/addons/IDTXFl
 precedence = "override"
 SPDX-FileCopyrightText = "Pixar and the OpenUSD contributors"
 SPDX-License-Identifier = "LicenseRef-TOST-1.0"
+
+[[annotations]]
+# IDTXFlow Experiment 5 build; bundled third-party licenses are in LICENSES-THIRD-PARTY/
+path = "Experiment_5/addons/IDTXFlow/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 SAP SE or an SAP affiliate company and idtx-flow contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+# Intel oneTBB, bundled with the IDTXFlow Experiment 5 build
+path = "Experiment_5/addons/IDTXFlow/bin/android/libtbb.so"
+precedence = "override"
+SPDX-FileCopyrightText = "Intel Corporation"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+# OpenUSD (monolithic library and its plugin resources), bundled with the IDTXFlow Experiment 5 build.
+# Notices of the libraries OpenUSD itself bundles: LICENSES-THIRD-PARTY/openusd-LICENSE.txt
+path = ["Experiment_5/addons/IDTXFlow/bin/android/libusd_ms.so", "Experiment_5/addons/IDTXFlow/bin/android/usd/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "Pixar and the OpenUSD contributors"
+SPDX-License-Identifier = "LicenseRef-TOST-1.0"

@@ -30,7 +30,7 @@ Godot. Each experiment lives in its own folder with its own README; the parts th
 
 ## Quick start
 
-Step by step from a fresh PC to all three experiments running. Each step links to the details for when something
+Step by step from a fresh PC to all experiments running. Each step links to the details for when something
 goes wrong.
 
 ### What you need
@@ -47,11 +47,13 @@ goes wrong.
 1. **Clone with Git LFS.** Run `git lfs install` once, **before** you clone. Without it, or with a ZIP download, the
    3D models, images and Android libraries are small text pointers and Godot reports import errors. Already cloned:
    `git lfs pull`.
-2. **Bootstrap.** Close Godot and double-click [`bootstrap_all.bat`](bootstrap_all.bat). It downloads IDTXFlow and
-   links the shared addons into every experiment. Without it the projects open with missing addons.
-3. **Start the demo backend** (Exp 1 and 2). These two apps have no built-in data: after a Keycloak login they read
-   the racks and live values from the AAS and download the 3D models (USD) from an asset server. The backend runs
-   all three locally with fictional demo data.
+
+### **Experiments 1-3:**
+   1. Bootstrap: Close Godot and double-click [`bootstrap_all.bat`](bootstrap_all.bat). It downloads IDTXFlow and
+      links the shared addons into every experiment. Without it the projects open with missing addons.
+   2. **Start the demo backend** (Exp 1 and 2). These two apps have no built-in data: after a Keycloak login they read
+      the racks and live values from the AAS and download the 3D models (USD) from an asset server. The backend runs
+      all three locally with fictional demo data.
 
    <details>
    <summary>No WSL or Docker yet? One-time setup, about 10 minutes</summary>
@@ -79,30 +81,37 @@ goes wrong.
 
    *Problems:* Docker not running → `sudo service docker start`; checks and reseeding →
    [Start](shared/deploy/README.md#start).
-4. **Run on the desktop.** Open the experiment's `project.godot` in Godot 4.7.2 and press F5. The login is prefilled
+   3. **Run on the desktop.** Open the experiment's `project.godot` in Godot 4.7.2 and press F5. The login is prefilled
    (Exp 1: `demo` / `demo`, Exp 2: `technician_1` / `technician_1`). Exp 2 and 3 are made
    for the phone; the desktop is a quick check without camera (Exp 2: Enter in the text field "scans" the prefilled
    QR code).
-5. **Run on the phone** (Exp 2 and 3), once per PC:
-   - Set up Godot's Android export: export templates, Android SDK and Java (Editor Settings → Export → Android), see
-     [Exporting for Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html).
-   - In each project: **Project → Install Android Build Template** (the presets use a Gradle build, and the `android/`
-     folder is not checked in).
-   - Connect the phone and use the one-click deploy button (top right) or **Project → Export → Android**.
-   - Exp 2 only, after every USB reconnect: let the phone reach the backend on the PC.
-     ```
-     adb reverse tcp:8180 tcp:8180   # login (Keycloak)
-     adb reverse tcp:8081 tcp:8081   # AAS (BaSyx)
-     adb reverse tcp:8080 tcp:8080   # 3D models (asset server)
-     ```
-     "Status unknown" or a failing login on the phone means this is missing.
+   4. **Run on the phone** (Exp 2 and 3), once per PC:
+      - Set up Godot's Android export: export templates, Android SDK and Java (Editor Settings → Export → Android), see
+        [Exporting for Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html).
+      - In each project: **Project → Install Android Build Template** (the presets use a Gradle build, and the `android/`
+        folder is not checked in).
+      - Connect the phone and use the one-click deploy button (top right) or **Project → Export → Android**.
+      - Exp 2 only, after every USB reconnect: let the phone reach the backend on the PC.
+        ```
+        adb reverse tcp:8180 tcp:8180   # login (Keycloak)
+        adb reverse tcp:8081 tcp:8081   # AAS (BaSyx)
+        adb reverse tcp:8080 tcp:8080   # 3D models (asset server)
+        ```
+        "Status unknown" or a failing login on the phone means this is missing.
 
-   *Problems:* Wi-Fi instead of USB → [Phone access](shared/deploy/README.md#phone-access); what to scan or aim at →
-   [Experiment 2](Experiment_2/README.md#run), [Experiment 3](Experiment_3/README.md#requirements-and-setup).
+      *Problems:* Wi-Fi instead of USB → [Phone access](shared/deploy/README.md#phone-access); what to scan or aim at →
+      [Experiment 2](Experiment_2/README.md#run), [Experiment 3](Experiment_3/README.md#requirements-and-setup).
+
+### **Experinent 5:** 
+> [!NOTE] The Godot project ships with a prebuilt version of IDTX-Flow that supports usd basisCurves. 
+No need to run the Bootstrap command.
+1. Open `usd_import.tscn` in the Godot editor
+2. Click on `IDTXFlow` above the viewport to import an usd stage from the `usd` folder to the scene 
+3. Select the `CurveBaker` node and click on `Bake path3D positions` to create the particle emitter
 
 Each experiment has a more detailed README: how it works, the full requirements and setup (including a single
 experiment) and the code layout: [Experiment 1](Experiment_1/README.md),
-[Experiment 2](Experiment_2/README.md), [Experiment 3](Experiment_3/README.md). The shared addons and the demo backend
+[Experiment 2](Experiment_2/README.md), [Experiment 3](Experiment_3/README.md), [Experiment 5](Experiment_5/README.md). The shared addons and the demo backend
 are described in [`shared/`](shared/README.md) and [`shared/deploy/`](shared/deploy/README.md).
 
 ## Support, Feedback, Contributing

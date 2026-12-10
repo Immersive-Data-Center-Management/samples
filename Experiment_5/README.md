@@ -33,6 +33,7 @@ follow the imported curve.
 
 ## Requirements and Setup
 - Windows, Godot 4.7.2
+- No external build of IDTX-Flow needed since this experiment ships with a custom version that offers support for usd basisCurves.
 
 ## Code Layout
 - `scenes/` — Godot scenes (`.tscn`), including the particle demo, the curve position baker, and the USD import setup.
