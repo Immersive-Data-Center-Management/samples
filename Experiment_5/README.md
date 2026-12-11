@@ -25,11 +25,13 @@ follow the imported curve.
 
 
 ## The flow
+
 - Open `usd_import.tscn` in the Godot editor
 - Click on `IDTXFlow` above the viewport to import an usd stage from the `usd` folder to the scene
 - Select the `CurveBaker` node and click on `Bake path3D positions` to create the particle emitter
   
-<img src="docs/Exp5_particles.gif" alt="UI that shows a broken connection in red" width="21%">
+<img src="docs/Exp5_walkthrough.gif" alt="UI that shows a broken connection in red" width="50%">
+<img src="docs/Exp5_particles.gif" alt="UI that shows a broken connection in red" width="36%">
 
 ## Requirements and Setup
 - Windows, Godot 4.7.2

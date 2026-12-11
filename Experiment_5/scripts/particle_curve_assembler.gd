@@ -19,6 +19,8 @@ func _on_curve_baker_baking_finished(path_node: Node3D, position_data: ImageText
 	particle_node = particle_scene.instantiate(PackedScene.GEN_EDIT_STATE_INSTANCE)
 	add_child(particle_node)
 	particle_node.name = path_node.name
+	if Engine.is_editor_hint():
+		particle_node.owner = get_tree().edited_scene_root
 
 	# bounding box
 	particle_node.visibility_aabb = curve_aabb
@@ -40,7 +42,8 @@ func _on_curve_baker_baking_finished(path_node: Node3D, position_data: ImageText
 		particle_spacing = path_length / amount
 	
 	# particle material settings
-	var material := particle_node.process_material as ShaderMaterial
+	var material := (particle_node.process_material as ShaderMaterial).duplicate() as ShaderMaterial
+	particle_node.process_material = material
 	if material:
 		material.set_shader_parameter("tex_position", position_data)
 		material.set_shader_parameter("tex_up", up_vector_data)
@@ -59,6 +62,8 @@ func _on_curve_baker_baking_finished(path_node: Node3D, position_data: ImageText
 
 func _resize_particle(factor : float) -> void:
 	if particle_node:
-		var draw_mesh := particle_node.draw_pass_1 as QuadMesh
+		var draw_mesh := (particle_node.draw_pass_1 as QuadMesh).duplicate() as QuadMesh
+		particle_node.draw_pass_1 = draw_mesh
+		draw_mesh.size = Vector2(particle_size, particle_size) * scale_bias
 		if draw_mesh:
 			draw_mesh.size = Vector2(particle_size, particle_size) * factor
