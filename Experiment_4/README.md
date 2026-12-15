@@ -1,17 +1,15 @@
-# Experiment 5
+# Experiment 4
 
 ## About this experiment
 > [!IMPORTANT]
 > Sample code for demonstration only, **not intended for productive use of any kind**. See the
 > [repository README](../README.md#about-this-project).
 
-As a DC Operator, I want to be able to visualize connections, relationships or data flow between different assets, that would otherwise be invisible in the real world.
-By selecting a server devices’ port, the operator can display the current information about currently attached cable, like
-- accessible bandwidth, through the width of the underlying spline
-- current utilization in up- and download through the density of the data particles, and
-- the up- and download speed through the movement speed of the particles.
+This experiment explores how invisible data flows and connections between data center assets can be visualized 
+in three-dimensional environments. The experiment demonstrates how imported spatial curves can drive animated particle systems.
+This information, displayed in its spatial context, supports the user to access and comprehend complex information 
+about the data flow in the DC.
 
-This information, displayed in its spatial context, supports the operator to access and comprehend complex information about the data flow in the DC.
 <img src="docs/Exp5_Viz_1.png" alt="Server unit selected" width="18%">
 <img src="docs/Exp5_Viz_2.png" alt="UI that shows small bandwith" width="21%">
 <img src="docs/Exp5_Viz_3.png" alt="UI that shows high bandwith" width="21%">
