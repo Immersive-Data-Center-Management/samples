@@ -1,0 +1,24 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+.nomedia
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# IDTXFlow addon binaries (unignore despite personal global *.dll/*.lib/*.pdb rules)
+!/addons/IDTXFlow/bin/**/*.dll
+!/addons/IDTXFlow/bin/**/*.lib
+!/addons/IDTXFlow/bin/**/*.pdb
+!/addons/IDTXFlow/bin/**/*.exp

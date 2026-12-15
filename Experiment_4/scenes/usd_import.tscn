@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjjj40vpcukhf"]
+
+[ext_resource type="Script" uid="uid://bo67iiuuj1vr" path="res://scripts/curve_position_baker.gd" id="1_78ddc"]
+[ext_resource type="Script" uid="uid://dl24a4dekpvxd" path="res://scripts/particle_curve_assembler.gd" id="2_xb2g0"]
+
+[node name="root" type="Node3D" unique_id=1621850375]
+metadata/__iusdnode3d_ptr = 2182953015704
+
+[node name="CurveBaker" type="Node" parent="." unique_id=1985005453]
+script = ExtResource("1_78ddc")
+
+[node name="ParticleAssembler" type="Node3D" parent="CurveBaker" unique_id=305270629]
+script = ExtResource("2_xb2g0")
+
+[connection signal="baking_finished" from="CurveBaker" to="CurveBaker/ParticleAssembler" method="_on_curve_baker_baking_finished"]
