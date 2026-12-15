@@ -9,12 +9,12 @@ This experiment explores how invisible data flows and connections between data c
 in three-dimensional environments. The experiment demonstrates how imported spatial curves can drive animated particle systems.
 This information, displayed in its spatial context, supports the user to access and comprehend complex information 
 about the data flow in the DC.
-
+<p>
 <img src="docs/Exp5_Viz_1.png" alt="Server unit selected" width="18%">
 <img src="docs/Exp5_Viz_2.png" alt="UI that shows small bandwith" width="21%">
 <img src="docs/Exp5_Viz_3.png" alt="UI that shows high bandwith" width="21%">
 <img src="docs/Exp5_Viz_4.png" alt="UI that shows a broken connection in red" width="21%">
-
+</p>
 
 The Godot project contains a proof of concept where users can import usd stages that contain a basisCurve prim. 
 This prim is going to be converted into a UsdPath3D node and an additional node inside the scene is going to bake the 
